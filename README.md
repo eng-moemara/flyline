@@ -4,6 +4,8 @@
 
 Designed and developed by **Mohamed Emara**.
 
+**[Open the live demo](https://eng-moemara.github.io/flyline/)**
+
 ![Flyline: the original 1963 911 over a film of two classic 911s](docs/hero.jpg)
 
 ## Features
@@ -33,7 +35,9 @@ Designed and developed by **Mohamed Emara**.
 
 ## Run it
 
-You need Python 3.9 or newer. Nothing else to install.
+The [live demo](https://eng-moemara.github.io/flyline/) needs nothing installed. It runs without the Python server, so saved cars stay in your own browser.
+
+To run it yourself with the Python API, you need Python 3.9 or newer and nothing else.
 
 ```powershell
 git clone https://github.com/eng-moemara/flyline.git
@@ -61,6 +65,7 @@ python/tests/    API and security tests
 data/            generations.json: facts, paints, wheels
 media/           background film and engine sound
 docs/            screenshots for this page
+.github/         workflow that publishes the live demo on every push
 ```
 
 ## API

@@ -4,7 +4,7 @@
 import { byId, svg } from './dom.js';
 import { motion } from './motion.js';
 
-const SOUND = '/media/engine-start.m4a';
+const SOUND = 'media/engine-start.m4a';
 const SEEN = 'flyline-intro-seen';
 const TOP_RPM = 10000;
 const REDLINE = 9000;
