@@ -1,0 +1,144 @@
+/* The film behind the page, the frosted glass in front of it, and the opening screen. */
+
+:root {
+  --glass: color-mix(in oklab, var(--ground) 56%, transparent);
+  --glass-thick: color-mix(in oklab, var(--ground) 74%, transparent);
+  --glass-edge: rgb(255 255 255 / .16);
+  --glass-shine: inset 0 1px 0 rgb(255 255 255 / .14);
+  --glass-blur: blur(18px) saturate(150%);
+}
+
+/* Film --------------------------------------------------------------------- */
+
+.backdrop { position: fixed; inset: 0; z-index: -1; display: none; overflow: hidden; }
+.backdrop video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.8) brightness(.68);
+  transform: scale(1.04); /* hides soft edges from the blur below */
+}
+/* Paint-coloured wash, so the film takes the colour of the car on screen. */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, color-mix(in oklab, var(--deep) 55%, transparent), transparent 30%, transparent 70%, color-mix(in oklab, var(--deep) 70%, transparent)),
+    color-mix(in oklab, var(--ground) 60%, transparent);
+}
+.has-film .backdrop { display: block; }
+.has-film body { background: transparent; }
+.has-film .stage {
+  background: radial-gradient(ellipse 60% 44% at 50% 48%, color-mix(in oklab, var(--glow) 55%, transparent), transparent);
+}
+
+/* Glass -------------------------------------------------------------------- */
+
+.top,
+.stage__glass,
+.has-film .section,
+.garage li {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shine);
+}
+
+.top {
+  background: var(--glass-thick);
+  border-bottom: 1px solid var(--glass-edge);
+}
+
+/* The card behind the text under the car. It sits in the same grid cell as the panels. */
+.stage__glass {
+  position: relative;
+  z-index: -1; /* behind the text, but still in front of the film */
+  grid-area: 2 / 1;
+  margin: -1.1rem -1.4rem 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  transition: opacity .35s;
+}
+.stage.is-hero .stage__glass { opacity: 0; }
+.panels { grid-area: 2 / 1; }
+.years { margin-top: 1.4rem; }
+
+.has-film .section {
+  width: min(92rem, 100% - 2 * var(--edge));
+  margin: clamp(3rem, 8vw, 7rem) auto 0;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid var(--glass-edge);
+  border-radius: 26px;
+}
+.has-film .section:last-child { margin-bottom: clamp(3rem, 8vw, 7rem); }
+
+.garage li { padding: 1rem 1.25rem .5rem; border: 1px solid var(--glass-edge); border-radius: 16px; }
+
+.has-film .foot { background: var(--glass-thick); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-top: 1px solid var(--glass-edge); }
+.foot__film, .foot__credit { grid-column: 1 / -1; }
+.foot__credit { color: var(--ink); font-size: var(--text-m); }
+
+/* Browsers without frosted glass get solid panels so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top, .stage__glass, .has-film .section, .garage li { background: var(--ground); }
+}
+
+/* Opening screen ----------------------------------------------------------- */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: color-mix(in oklab, var(--deep) 55%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
+}
+.intro__panel {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  width: min(100%, 27rem);
+  padding: 2rem 2rem 1.5rem;
+  text-align: center;
+  background: rgb(255 255 255 / .06);
+  border: 1px solid var(--glass-edge);
+  border-radius: 28px;
+  box-shadow: var(--glass-shine), 0 30px 80px rgb(0 0 0 / .45);
+}
+.intro__name { font-size: var(--text-l); font-stretch: 125%; font-weight: 700; letter-spacing: -.02em; }
+.intro__by { color: var(--muted); font-size: var(--text-s); }
+.intro__status { font-size: var(--text-l); font-stretch: 112%; font-weight: 650; }
+.intro__gauge { width: min(70vw, 17rem); overflow: visible; }
+.intro__note { max-width: 22rem; color: var(--muted); font-size: var(--text-s); }
+.intro__quiet {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.intro.has-sound .intro__note { visibility: hidden; }
+.intro.is-leaving { animation: intro-leave .9s cubic-bezier(.6, 0, .2, 1) forwards; pointer-events: none; }
+@keyframes intro-leave {
+  to { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+
+.gauge__face { fill: rgb(0 0 0 / .35); stroke: var(--glass-edge); stroke-width: 1.5; }
+.gauge__red { fill: none; stroke: #e0262f; stroke-width: 9; }
+.gauge__tick { stroke: var(--muted); stroke-width: 1.5; }
+.gauge__tick--major { stroke: var(--ink); stroke-width: 3.5; }
+.gauge__number { fill: var(--ink); font-size: 17px; font-weight: 650; text-anchor: middle; dominant-baseline: central; }
+.gauge__unit { fill: var(--muted); font-size: 9.5px; text-anchor: middle; }
+.gauge__readout { fill: var(--ink); font-size: 19px; font-weight: 700; font-stretch: 112%; text-anchor: middle; }
+.gauge__needle { fill: #f2602e; }
+.gauge__hub { fill: #1b1e21; stroke: var(--muted); stroke-width: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__glass { transition: none; }
+}

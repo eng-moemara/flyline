@@ -1,0 +1,75 @@
+{
+  "generations": [
+    {
+      "id": "original", "name": "Original 911", "code": "901", "shown": 1963, "years": "1963 to 1973",
+      "model": "911 2.0", "engine": "2.0 L, air-cooled", "paint": "irish-green",
+      "length_mm": 4163, "width_mm": 1610, "height_mm": 1320, "wheelbase_mm": 2211,
+      "weight_kg": 1080, "power_ps": 130, "zero_to_100_s": 9.0, "top_speed_kmh": 210,
+      "story": "It appeared in Frankfurt as the 901. Peugeot claimed the rights to names with a zero in the middle, so Porsche swapped in a one."
+    },
+    {
+      "id": "g-series", "name": "G-series", "code": "G", "shown": 1973, "years": "1973 to 1989",
+      "model": "911 2.7", "engine": "2.7 L, air-cooled", "paint": "continental-orange",
+      "length_mm": 4291, "width_mm": 1610, "height_mm": 1320, "wheelbase_mm": 2271,
+      "weight_kg": 1075, "power_ps": 150, "zero_to_100_s": 8.5, "top_speed_kmh": 210,
+      "story": "New crash standards called for tougher bumpers. Porsche fitted them with black bellows, left the body alone, and built it that way for 16 years."
+    },
+    {
+      "id": "964", "name": "964", "code": "964", "shown": 1989, "years": "1989 to 1994",
+      "model": "911 Carrera 4", "engine": "3.6 L, air-cooled", "paint": "rubystone-red",
+      "length_mm": 4245, "width_mm": 1650, "height_mm": 1320, "wheelbase_mm": 2272,
+      "weight_kg": 1450, "power_ps": 250, "zero_to_100_s": 5.7, "top_speed_kmh": 260,
+      "story": "The doors and bonnet barely changed. Underneath came all-wheel drive, a new chassis, power steering and a spoiler that raises itself."
+    },
+    {
+      "id": "993", "name": "993", "code": "993", "shown": 1993, "years": "1993 to 1998",
+      "model": "911 Carrera", "engine": "3.6 L, air-cooled", "paint": "riviera-blue",
+      "length_mm": 4260, "width_mm": 1735, "height_mm": 1311, "wheelbase_mm": 2272,
+      "weight_kg": 1370, "power_ps": 272, "zero_to_100_s": 5.6, "top_speed_kmh": 270,
+      "story": "The headlights lean back and most of the bodywork is new. It is the last 911 cooled by air."
+    },
+    {
+      "id": "996", "name": "996", "code": "996", "shown": 1997, "years": "1997 to 2005",
+      "model": "911 Carrera", "engine": "3.4 L, water-cooled", "paint": "arctic-silver",
+      "length_mm": 4432, "width_mm": 1765, "height_mm": 1306, "wheelbase_mm": 2352,
+      "weight_kg": 1317, "power_ps": 300, "zero_to_100_s": 5.2, "top_speed_kmh": 280,
+      "story": "Water replaces air. Nearly everything but the engine's position starts again, and the round headlights go with it."
+    },
+    {
+      "id": "997", "name": "997", "code": "997", "shown": 2004, "years": "2004 to 2012",
+      "model": "911 Carrera", "engine": "3.6 L, water-cooled", "paint": "speed-yellow",
+      "length_mm": 4427, "width_mm": 1808, "height_mm": 1310, "wheelbase_mm": 2350,
+      "weight_kg": 1395, "power_ps": 325, "zero_to_100_s": 5.0, "top_speed_kmh": 285,
+      "story": "The round headlights return. Porsche reworked the 996 and went back to the cleaner shapes of the 964 and the G-series."
+    },
+    {
+      "id": "991", "name": "991", "code": "991", "shown": 2011, "years": "2011 to 2019",
+      "model": "911 Carrera", "engine": "3.4 L, water-cooled", "paint": "guards-red",
+      "length_mm": 4491, "width_mm": 1808, "height_mm": 1303, "wheelbase_mm": 2450,
+      "weight_kg": 1380, "power_ps": 350, "zero_to_100_s": 4.8, "top_speed_kmh": 289,
+      "story": "The wheelbase grows by 100 mm in one step and the axles move out towards the corners. It looks like a much bigger car because it is one."
+    },
+    {
+      "id": "992", "name": "992", "code": "992", "shown": 2018, "years": "2018 to today",
+      "model": "911 Carrera", "engine": "3.0 L, twin-turbo", "paint": "python-green",
+      "length_mm": 4519, "width_mm": 1852, "height_mm": 1298, "wheelbase_mm": 2450,
+      "weight_kg": 1505, "power_ps": 385, "zero_to_100_s": 4.2, "top_speed_kmh": 293,
+      "story": "Wheels and wings move further out, as they did on the first 911 Turbo. The engine is still a flat-six, still behind the rear axle."
+    }
+  ],
+  "paints": [
+    { "id": "irish-green", "name": "Irish Green", "hex": "#12714a" },
+    { "id": "continental-orange", "name": "Continental Orange", "hex": "#e8591c" },
+    { "id": "rubystone-red", "name": "Rubystone Red", "hex": "#c9155f" },
+    { "id": "riviera-blue", "name": "Riviera Blue", "hex": "#0a84cf" },
+    { "id": "arctic-silver", "name": "Arctic Silver", "hex": "#b4bcc2" },
+    { "id": "speed-yellow", "name": "Speed Yellow", "hex": "#f4b400" },
+    { "id": "guards-red", "name": "Guards Red", "hex": "#d2121f" },
+    { "id": "python-green", "name": "Python Green", "hex": "#5cad2e" }
+  ],
+  "wheels": [
+    { "id": "silver", "name": "Silver", "hex": "#c9cdd1" },
+    { "id": "black", "name": "Black", "hex": "#34373b" },
+    { "id": "gold", "name": "Gold", "hex": "#b98f45" }
+  ]
+}

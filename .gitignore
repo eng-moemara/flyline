@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Saved cars belong to whoever runs the site
+data/garage.db
+
+# Private design notes, not part of the site
+refrence/
+
+# Editors and systems
+.DS_Store
+Thumbs.db

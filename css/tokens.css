@@ -1,0 +1,23 @@
+/* Design tokens. Every colour is mixed from one paint.
+   theme.js overwrites the colours as the car changes; these are the Irish Green start values. */
+
+:root {
+  --paint: #12714a;
+  --ground: #0f2a1d;
+  --glow: #1d5a3d;
+  --deep: #07170f;
+  --code: #32775a;
+  --ink: #f3f8f5;
+  --muted: #bfd3c7;
+  --line: #ffffff3d;
+
+  --font: "Archivo", "Bahnschrift", "DIN Alternate", system-ui, sans-serif;
+  --text-s: .875rem;
+  --text-m: 1.0625rem;
+  --text-l: 1.375rem;
+  --text-xl: clamp(2rem, 1.2rem + 2.8vw, 3.5rem);
+  --text-hero: clamp(2.3rem, 5.5vw, 5.5rem);
+
+  --edge: clamp(1rem, 4vw, 4rem);
+  --top-height: 4.25rem;
+}

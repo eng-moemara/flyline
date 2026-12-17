@@ -1,0 +1,9 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true
+  },
+  "python.testing.unittestEnabled": true,
+  "python.testing.unittestArgs": ["-s", "python/tests", "-p", "test_*.py"],
+  "editor.tabSize": 2,
+  "[python]": { "editor.tabSize": 4 }
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyline: every Porsche 911 since 1963, drawn to scale</title>
+  <meta name="description" content="Scroll through all eight generations of the Porsche 911 drawn to scale, compare any two, run the flat-six and paint your own.">
+  <meta name="author" content="Mohamed Emara">
+  <meta name="theme-color" content="#0c2a1c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312714a'/%3E%3Cpath d='M4 21C9 11 15 10 19 12s6 4 9 5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/timeline.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <link rel="stylesheet" href="/css/glass.css">
+  <script type="module" src="/javascript/main.js"></script>
+</head>
+<body>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-note">
+    <div class="intro__panel">
+      <div>
+        <p class="intro__name" id="intro-title">Flyline</p>
+        <p class="intro__by">by Mohamed Emara</p>
+      </div>
+      <svg class="intro__gauge" id="intro-gauge" viewBox="-120 -120 240 240" aria-hidden="true"></svg>
+      <p class="intro__status" id="intro-status" role="status">Starting the engine</p>
+      <p class="intro__note" id="intro-note">Click anywhere to hear the 911 GT3 RS.</p>
+      <button class="intro__quiet" id="intro-skip" type="button">Skip intro</button>
+      <noscript><p class="intro__note">This site needs JavaScript. Turn it on and reload.</p></noscript>
+    </div>
+  </div>
+
+  <div class="backdrop" aria-hidden="true">
+    <video id="backdrop-video" muted loop playsinline preload="auto" poster="/media/background.jpg">
+      <source src="/media/background.webm" type="video/webm">
+      <source src="/media/background.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <a class="skip" href="#compare">Skip the timeline</a>
+
+  <header class="top">
+    <a class="top__name" href="#timeline">Flyline</a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#timeline">Timeline</a>
+      <a href="#compare">Compare</a>
+      <a href="#engine">Engine</a>
+      <a href="#build">Build</a>
+    </nav>
+    <button class="top__motion" type="button" id="motion-toggle">Pause motion</button>
+  </header>
+
+  <main>
+    <p class="problem" id="load-problem" role="alert" hidden></p>
+    <noscript><p class="problem">The cars are drawn with JavaScript. Turn it on to see them.</p></noscript>
+
+    <section class="timeline" id="timeline" aria-label="Timeline">
+      <div class="stage">
+        <div class="stage__car" aria-hidden="true">
+          <p class="stage__code" id="stage-code"></p>
+          <svg class="scene" id="scene" viewBox="-60 -1400 4640 1470"></svg>
+          <div class="dimension" id="dimension-wheelbase"><span></span></div>
+          <div class="dimension" id="dimension-length"><span></span></div>
+        </div>
+
+        <div class="stage__glass" aria-hidden="true"></div>
+        <div class="panels" id="panels">
+          <div class="panel panel--hero" data-step="0">
+            <h1 id="page-title" tabindex="-1">Eight generations, one&nbsp;roofline</h1>
+            <p>Every Porsche 911 since 1963, drawn to scale. Scroll, and one car turns into the next.</p>
+            <button class="button" type="button" id="start">Start in 1963</button>
+          </div>
+          <!-- timeline.js adds one panel per generation here -->
+          <article class="panel panel--finale" data-step="9">
+            <h2>All eight, parked on the same front axle</h2>
+            <p>The car grew 356 mm longer and its power nearly tripled. The rear wheels moved back and the tail rose, but above the doors the eight lines are almost one.</p>
+          </article>
+        </div>
+
+        <nav class="years" aria-label="Choose a generation"><ol id="years"></ol></nav>
+      </div>
+    </section>
+
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Put two on top of each other</h2>
+      <div class="compare__pickers">
+        <label class="picker picker--first">Filled shape <select id="compare-first"></select></label>
+        <label class="picker picker--second">White outline <select id="compare-second"></select></label>
+      </div>
+      <svg class="compare__drawing" id="compare-drawing" viewBox="-60 -1380 4760 1420" role="img" aria-labelledby="compare-drawing-title">
+        <title id="compare-drawing-title">Two 911 side profiles at the same scale</title>
+      </svg>
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Measurements and performance of the two chosen cars</caption>
+          <thead>
+            <tr><td></td><th scope="col" id="compare-head-first"></th><th scope="col" id="compare-head-second"></th><th scope="col">Difference</th></tr>
+          </thead>
+          <tbody id="compare-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section engine" id="engine" aria-labelledby="engine-title">
+      <div class="engine__text">
+        <h2 id="engine-title">The engine that set the shape</h2>
+        <p>A flat-six lies down, with three cylinders to the left and three to the right. Opposite pistons move apart and back together, so most of their shaking cancels out.</p>
+        <p>It is low and short, which lets it hang behind the rear axle. The roof can fall all the way to the bumper because there is nothing tall underneath it.</p>
+        <label class="engine__speed" for="engine-speed">Engine speed <output id="engine-rpm" for="engine-speed"></output></label>
+        <input type="range" id="engine-speed" min="900" max="7400" step="100" value="900">
+        <p class="engine__note"><strong id="engine-strokes"></strong> power strokes every second. The drawing runs 60 times slower than the real thing.</p>
+        <p class="engine__order-label" id="order-label">Firing order</p>
+        <ol class="engine__order" id="engine-order" aria-labelledby="order-label"></ol>
+      </div>
+      <svg class="engine__drawing" id="engine-drawing" viewBox="196 40 608 546" role="img" aria-label="Flat-six engine from above, with three pistons moving on each side of the crankshaft"></svg>
+    </section>
+
+    <section class="section" id="build" aria-labelledby="build-title">
+      <h2 id="build-title">Build your own</h2>
+      <svg class="build__car" id="build-car" viewBox="-60 -1400 4640 1480" role="img" aria-label="Preview of your 911"></svg>
+      <form class="build__form" id="build-form" autocomplete="off">
+        <fieldset class="choices">
+          <legend>Generation</legend>
+          <div class="choices__row" id="build-generation"></div>
+        </fieldset>
+        <fieldset class="choices">
+          <legend>Paint</legend>
+          <div class="choices__row choices__row--paint" id="build-paint"></div>
+        </fieldset>
+        <fieldset class="choices">
+          <legend>Wheels</legend>
+          <div class="choices__row" id="build-wheels"></div>
+        </fieldset>
+        <div class="build__save">
+          <label for="build-name">Name this car <span class="hint">(optional)</span></label>
+          <input type="text" id="build-name" name="name" maxlength="40">
+          <button class="button" type="submit">Save to garage</button>
+          <p class="status" id="build-status" role="status"></p>
+        </div>
+      </form>
+
+      <h3 id="garage-title" tabindex="-1">Garage</h3>
+      <p class="garage__empty" id="garage-empty">No cars yet. Pick a generation and a paint above, then save it.</p>
+      <ul class="garage" id="garage" aria-labelledby="garage-title"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__credit">Designed and developed by Mohamed Emara. Built with HTML, CSS, JavaScript and Python in Visual Studio Code.</p>
+    <p>Flyline is an independent fan project. It is not made, endorsed or sponsored by Porsche AG. Porsche, 911 and Carrera are trademarks of Dr. Ing. h.c. F. Porsche AG.</p>
+    <p>All cars are original drawings. Paint colours are close matches for a screen, not official values. Figures are for the base coupé at launch, and published sources differ slightly. They come from
+      <a href="https://newsroom.porsche.com/en/2019/history/porsche-klassik-911-eight-generations-dna-18914.html">Porsche Newsroom</a>,
+      <a href="https://www.ultimatespecs.com/car-specs/Porsche-models/Porsche-911">Ultimate Specs</a> and
+      <a href="https://en.wikipedia.org/wiki/Porsche_911">Wikipedia</a>.</p>
+    <p class="foot__film">Background film: <a href="https://commons.wikimedia.org/wiki/File:Two_Porsche_911_Targa_driving_as_viewed_from_FPV_drone.webm">Two Porsche 911 Targa driving as viewed from FPV drone</a> by SE FPV, cut to 15 seconds and compressed.
+      Engine sound: <a href="https://commons.wikimedia.org/wiki/File:Porsche_911_GT3_RS_-_engine_and_exhaust_sound_(YouTube_hpwTF8TXcaA).opus">Porsche 911 GT3 RS, engine and exhaust sound</a> by NEW CARS 2015 Official, shortened, with a synthesised starter motor added at the start.
+      Both are licensed <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+  </footer>
+</body>
+</html>
